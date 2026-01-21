@@ -5,8 +5,11 @@ import { NextRequest, NextResponse } from "next/server";
 export async function POST(req: NextRequest) {
     try {
         const {id} = await req.json()
-        console.log("id in delete employee POST:", id);
-        await prisma.employee.delete({where: {id}})
+
+        const delStatus = await prisma.employee.delete({where: {id}})
+        if (!delStatus) {
+          return NextResponse.json({message: "Internal error occurred"}, {status: 500});
+        }
 
         return NextResponse.json({message: "Employee successfully deleted"}, {status: 200});
     } catch (error) {

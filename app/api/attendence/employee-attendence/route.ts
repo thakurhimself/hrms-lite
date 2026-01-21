@@ -33,7 +33,6 @@ export async function POST(req: NextRequest) {
             }
         })
 
-        console.log("emp in emp-attendence",emp)
         if (!emp) {
             return NextResponse.json({message: 'Internal error occurred'}, {status: 404})
         }
@@ -41,10 +40,13 @@ export async function POST(req: NextRequest) {
         const empAttendHistory = await prisma.attendence.findMany({
             where: {
                 empId: emp.id
-            }}
+            },
+            orderBy: {
+                date: 'desc'
+            }
+        }
         )
 
-        console.log("empAttendHistory", empAttendHistory)
 
         return NextResponse.json({empAttendHistory}, {status: 200});
         

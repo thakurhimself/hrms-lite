@@ -10,12 +10,14 @@ export default function FetchEmployeeAttendence() {
 
     async function fetchEmpAttendenceHandler() {
             try {
+                setActivity({type: 'loading'})
                 const response = await fetch('/api/attendence/employee-attendence', {
                     method: "POST",
                     body: JSON.stringify({
                         employeeId: empId
                     })
                 })
+                setActivity({type: ''})
                 if (!response.ok) {
                     setActivity({
                         type: 'system-error',
@@ -23,7 +25,6 @@ export default function FetchEmployeeAttendence() {
                     })
                 }
                 const result = await response.json();
-                console.log("result", result)
                 setEmpAttendHistory(result.empAttendHistory)
             } catch (error) {
                     let message = 'Internal error occurred';
@@ -56,31 +57,38 @@ export default function FetchEmployeeAttendence() {
     return (
         <section className="overflow-x-auto">
 
-            <form action={fetchEmpAttendenceHandler}>
-                <input type="text" className="input input-bordered" value={empId} onChange={(e) => setEmpId(e.target.value)} />
-                <button className="btn btn-md">Search</button>
+            <form action={fetchEmpAttendenceHandler} className="w-full my-2 mx-auto flex items-center gap-4">
+                <input type="text" className="input outline-none" value={empId} onChange={(e) => setEmpId(e.target.value)} />
+                <button className="btn bg-blue-500 text-white">Search</button>
             </form>
-            <table className="table">
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {
-                        empAttendHistory.map(item => {
-                            return (
-                                <tr key={item.id}>
-                                    <td>{item.date}</td>
-                                    <td>{item.status}</td>
-                                </tr>
-                            )
-                        })
-                    }
-                </tbody>
+            {
+                empAttendHistory.length > 0
+                ?
+                <table className="table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {
+                            empAttendHistory.map(item => {
+                                return (
+                                    <tr key={item.id}>
+                                        <td>{new Date(item.date).toLocaleDateString()}</td>
+                                        <td>{item.status}</td>
+                                    </tr>
+                                )
+                            })
+                        }
+                    </tbody>
 
-            </table>
+                </table>
+                :
+                <p className="text-center font-semibold mt-5">No record</p>
+            }
+
 
           
         </section>

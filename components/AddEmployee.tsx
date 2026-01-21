@@ -39,6 +39,8 @@ export default function AddEmployee() {
                 setActivity({type: 'error', message: result.message})
             }
 
+            setActivity({type: 'success'})
+
         } catch (error) {
             let message = 'Internal error occurred';
         
@@ -49,6 +51,20 @@ export default function AddEmployee() {
             }
             setActivity({type: 'system', message})
         }
+    }
+
+    if (activity.type === 'success') {
+        return (
+            <section 
+            className="w-full md:w-3/4 lg:w-1/2 mx-auto p-5 md:p-2"
+            >
+                <h1 className="text-xl text-center my-5 font-bold text-gray-700 dark:text-gray-200">
+                    Add Employee
+                </h1>
+                <p className="text-center p-2 bg-green-200 my-5">Employee is added successfully</p>
+                <button onClick={() => setActivity({type: ''})} className="btn btn-md block mx-auto bg-blue-500 text-white">Add another</button>
+            </section>
+        )
     }
 
     return (

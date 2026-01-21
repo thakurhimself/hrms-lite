@@ -34,7 +34,6 @@ export async function POST(req: NextRequest) {
             }
         })
 
-        console.log("emp", emp)
         if (!emp) {
             return NextResponse.json({message: 'Employee not found'}, {status: 404})
         }
@@ -47,7 +46,9 @@ export async function POST(req: NextRequest) {
             }}
         )
 
-        console.log("markedStatus", markStatus);
+        if (!markStatus) {
+            return NextResponse.json({message: 'Attendence is already marked'}, {status: 400})
+        }
 
         return NextResponse.json({data: "Attendence is marked"}, {status: 201});
         

@@ -42,7 +42,9 @@ export default function FetchAllEmployees() {
     useEffect(() => {
         async function fetchEmp() {
             try {
+                setActivity({type: 'loading'})
                 const response = await fetch('/api/employee/fetch-all')
+                setActivity({type: ''})
                 if (!response.ok) {
                     setActivity({
                         type: 'system-error',
@@ -50,7 +52,6 @@ export default function FetchAllEmployees() {
                     })
                 }
                 const result = await response.json();
-                console.log("result", result)
                 setEmployeeList(result.employeeList)
             } catch (error) {
                     let message = 'Internal error occurred';
@@ -69,9 +70,7 @@ export default function FetchAllEmployees() {
 
     if (activity.type === 'loading') {
         return (
-            <section>
-                <p>Loading</p>
-            </section>
+                <p className="p-2 bg-green text-center">Loading</p>
         )
     }
     

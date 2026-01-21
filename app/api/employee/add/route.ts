@@ -27,7 +27,6 @@ const schema = z.object({
 export async function POST(req: NextRequest) {
     try {
         const {employeeId, fullName, email, department} = await req.json()
-        console.log("backend body data:", employeeId, fullName, email, department);
         
         // Validation
         const validatedFields = schema.safeParse({
@@ -35,8 +34,7 @@ export async function POST(req: NextRequest) {
         })
     
         if (!validatedFields.success) {
-            console.log("validatedFields", validatedFields.error.issues)
-            return NextResponse.json({
+                return NextResponse.json({
                 type: validatedFields.error.issues[0].path,
                 message: validatedFields.error.issues[0].message
             }, {status: 400})
