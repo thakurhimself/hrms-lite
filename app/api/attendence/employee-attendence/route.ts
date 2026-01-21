@@ -1,3 +1,4 @@
+export const runtime = "nodejs";
 
 import { prisma } from "@/lib/db";
 import { NextRequest, NextResponse } from "next/server";
@@ -13,7 +14,6 @@ const schema = z.object({
 export async function POST(req: NextRequest) {
     try {
         const {employeeId} = await req.json()
-        console.log("backend body data:", employeeId);
         
         // Validation
         const validatedFields = schema.safeParse({
